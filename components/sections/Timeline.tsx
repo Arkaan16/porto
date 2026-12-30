@@ -1,23 +1,10 @@
 "use client";
 
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type RefObject, } from "react";
 import {
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-  type KeyboardEvent,
-  type ReactNode,
-  type RefObject,
-} from "react";
-import {
-  AnimatePresence,
-  motion,
-  useReducedMotion,
-  useScroll,
-  useSpring,
-  useTransform,
-  type Variants,
-} from "framer-motion";
+  AnimatePresence, motion, useScroll, useSpring, useTransform, type Variants } from "framer-motion";
+import { useReducedMotion } from "../ui/useReducedMotion";
+import Image from "next/image";
 import { education, experience, organizations } from "@/data/profile";
 import Reveal from "@/components/ui/Reveal";
 import SectionHeading from "@/components/ui/SectionHeading";
@@ -38,7 +25,20 @@ interface TimelineEntryData {
   description?: string;
   points?: string[];
   badge?: string;
+  logo?: string;
   current: boolean;
+}
+
+const LOGO_MATCHERS: { pattern: RegExp; logo: string }[] = [
+  { pattern: /unila|universitas lampung/i, logo: "/logo/unila.png" },
+  { pattern: /ptpn|perkebunan nusantara/i, logo: "/logo/ptpn.png" },
+  { pattern: /bukit asam/i, logo: "/logo/bukitasam.png" },
+  { pattern: /himakom|himpunan mahasiswa/i, logo: "/logo/himakom.png" },
+  { pattern: /perintis/i, logo: "/logo/perintis.webp" },
+];
+
+function resolveLogo(text: string) {
+  return LOGO_MATCHERS.find(({ pattern }) => pattern.test(text))?.logo;
 }
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
@@ -80,6 +80,7 @@ function buildEntries(tab: TabKey): TimelineEntryData[] {
         title: item.institution,
         subtitle: `${item.degree} · ${item.field}`,
         period: item.period.trim(),
+        logo: resolveLogo(item.institution),
         current: CURRENT_PATTERN.test(item.period),
         badge:
           "gpa" in item && item.gpa
@@ -95,6 +96,7 @@ function buildEntries(tab: TabKey): TimelineEntryData[] {
         title: item.name,
         subtitle: item.role,
         period: item.period.trim(),
+        logo: resolveLogo(item.name),
         description: item.description,
         current: CURRENT_PATTERN.test(item.period),
       }));
@@ -105,6 +107,7 @@ function buildEntries(tab: TabKey): TimelineEntryData[] {
         title: item.company,
         subtitle: item.role,
         period: item.period.trim(),
+        logo: resolveLogo(item.company),
         points: item.points,
         current: CURRENT_PATTERN.test(item.period),
       }));
@@ -131,59 +134,6 @@ function useMediaQuery(query: string) {
   }, [query]);
 
   return matches;
-}
-
-/* ------------------------------------------------------------------ */
-/* Icons                                                               */
-/* ------------------------------------------------------------------ */
-
-function SvgIcon({ children }: { children: ReactNode }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={1.7}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden
-      className="h-[18px] w-[18px]"
-    >
-      {children}
-    </svg>
-  );
-}
-
-function TypeIcon({ type }: { type: TabKey }) {
-  if (type === "education") {
-    return (
-      <SvgIcon>
-        <path d="M2.75 9.25 12 5l9.25 4.25L12 13.5 2.75 9.25Z" />
-        <path d="M6.5 11.25v3.9c0 1.55 2.46 2.85 5.5 2.85s5.5-1.3 5.5-2.85v-3.9" />
-        <path d="M21.25 9.25v5.5" />
-      </SvgIcon>
-    );
-  }
-
-  if (type === "organization") {
-    return (
-      <SvgIcon>
-        <circle cx="9" cy="8" r="2.5" />
-        <path d="M4.25 18c.2-2.2 2.13-3.8 4.75-3.8s4.55 1.6 4.75 3.8" />
-        <circle cx="16.75" cy="9.25" r="2" />
-        <path d="M15.5 14.75c2.1.2 3.8 1.65 4 3.55" />
-      </SvgIcon>
-    );
-  }
-
-  return (
-    <SvgIcon>
-      <rect x="3" y="7.5" width="18" height="12" rx="2.5" />
-      <path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5" />
-      <path d="M3 12.5h18" />
-      <path d="M10 12.5V14h4v-1.5" />
-    </SvgIcon>
-  );
 }
 
 /* ------------------------------------------------------------------ */
@@ -385,13 +335,9 @@ const pointVariants: Variants = {
   show: { opacity: 1, x: 0, transition: { duration: 0.4, ease: EASE } },
 };
 
-function EntryCard({
-  item,
-  type,
-}: {
-  item: TimelineEntryData;
-  type: TabKey;
-}) {
+function EntryCard({ item }: { item: TimelineEntryData }) {
+  const isWideLogo = item.logo?.includes("bukitasam") ?? false;
+
   return (
     <div className="group relative overflow-hidden rounded-2xl border border-zinc-200/80 bg-white/80 p-5 shadow-[0_18px_45px_-30px_rgba(15,23,42,0.5)] transition-[transform,box-shadow,border-color] duration-300 dark:border-zinc-700/60 dark:bg-zinc-900/70 sm:p-6 [@media(hover:hover)]:hover:-translate-y-1 [@media(hover:hover)]:hover:border-blue-400/50 [@media(hover:hover)]:hover:shadow-[0_24px_55px_-28px_rgba(37,99,235,0.45)]">
       {/* top hairline + hover glow */}
@@ -404,31 +350,47 @@ function EntryCard({
         className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-[radial-gradient(circle,rgba(59,130,246,0.18),transparent_70%)] opacity-0 transition-opacity duration-500 [@media(hover:hover)]:group-hover:opacity-100"
       />
 
-      <div className="flex items-center gap-2.5">
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-blue-200/80 bg-blue-50/80 text-blue-700 dark:border-blue-400/20 dark:bg-blue-400/10 dark:text-blue-300">
-          <TypeIcon type={type} />
-        </span>
-        {/* On desktop the period lives on the opposite side of the rail. */}
-        <span className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-blue-200/80 bg-blue-50/80 px-2.5 py-1 font-mono text-[10px] font-medium tracking-[0.06em] text-blue-800 dark:border-blue-400/20 dark:bg-blue-400/10 dark:text-blue-200 md:hidden">
-          {item.current && (
-            <span
-              aria-hidden
-              className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500"
+      {/* On desktop the period lives on the opposite side of the rail. */}
+      <span className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-blue-200/80 bg-blue-50/80 px-2.5 py-1 font-mono text-[10px] font-medium tracking-[0.06em] text-blue-800 dark:border-blue-400/20 dark:bg-blue-400/10 dark:text-blue-200 md:hidden">
+        {item.current && (
+          <span
+            aria-hidden
+            className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500"
+          />
+        )}
+        {item.period}
+      </span>
+
+      <div className="mt-4 flex items-center gap-3">
+        {item.logo && (
+          <span
+            className={cx(
+              "flex shrink-0 items-center",
+              isWideLogo ? "h-9 max-w-[7rem]" : "h-14 max-w-[10rem]",
+            )}
+          >
+            <Image
+              src={item.logo}
+              alt={`${item.title} logo`}
+              width={160}
+              height={56}
+              className="h-full w-auto max-w-full object-contain"
             />
+          </span>
+        )}
+
+        <div className="min-w-0">
+          <h3 className="font-display text-lg font-bold leading-snug text-zinc-900 dark:text-zinc-100 sm:text-xl">
+            {item.title}
+          </h3>
+
+          {item.subtitle && (
+            <p className="mt-1 text-sm font-medium text-blue-800 dark:text-blue-300">
+              {item.subtitle}
+            </p>
           )}
-          {item.period}
-        </span>
+        </div>
       </div>
-
-      <h3 className="mt-4 font-display text-lg font-bold leading-snug text-zinc-900 dark:text-zinc-100 sm:text-xl">
-        {item.title}
-      </h3>
-
-      {item.subtitle && (
-        <p className="mt-1 text-sm font-medium text-blue-800 dark:text-blue-300">
-          {item.subtitle}
-        </p>
-      )}
 
       {item.badge && (
         <span className="mt-3 inline-flex w-fit max-w-full items-center rounded-full border border-blue-900/10 bg-blue-900/5 px-2.5 py-1 text-[11px] font-semibold text-blue-900 dark:border-blue-300/15 dark:bg-blue-300/10 dark:text-blue-200">
@@ -472,7 +434,6 @@ function EntryCard({
 
 interface TimelineEntryProps {
   item: TimelineEntryData;
-  type: TabKey;
   side: Side;
   isLast: boolean;
   wide: boolean;
@@ -481,7 +442,6 @@ interface TimelineEntryProps {
 
 function TimelineEntry({
   item,
-  type,
   side,
   isLast,
   wide,
@@ -560,7 +520,7 @@ function TimelineEntry({
           viewport={viewport}
           className="will-change-transform"
         >
-          <EntryCard item={item} type={type} />
+          <EntryCard item={item} />
         </motion.div>
       </div>
 
@@ -646,7 +606,6 @@ export default function Timeline() {
                 <TimelineEntry
                   key={`${activeTab}-${item.id}`}
                   item={item}
-                  type={activeTab}
                   side={index % 2 === 0 ? "left" : "right"}
                   isLast={index === entries.length - 1}
                   wide={wide}

@@ -2,12 +2,8 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
-  AnimatePresence,
-  animate,
-  motion,
-  useReducedMotion,
-  type Variants,
-} from "framer-motion";
+  AnimatePresence, animate, motion, type Variants } from "framer-motion";
+import { useReducedMotion } from "./useReducedMotion";
 import { profile } from "@/data/profile";
 
 const SPLASH_FLAG = "porto:splash-seen";
@@ -68,6 +64,8 @@ export default function SplashScreen() {
     }
 
     if (seen) {
+      root.dataset.splash = "skip";
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setSkipped(true);
       window.dispatchEvent(new CustomEvent("splash:done"));
       return;
@@ -134,18 +132,17 @@ export default function SplashScreen() {
   }, [reduced, skipped]);
 
   const v = useMemo(() => {
-    const panel: Variants = reduced
-      ? {
-          hidden: { opacity: 1 },
-          show: { opacity: 1 },
-          exit: { opacity: 0, transition: { duration: 0.2 } },
-        }
-      : {
-          hidden: { y: 0 },
-          show: { y: 0 },
-          // -115% so the curved lip below the panel also leaves the screen.
-          exit: { y: "-115%", transition: { duration: EXIT_S, ease: EASE_IN_OUT } },
-        };
+    const panel: Variants = {
+      hidden: { y: 0 },
+      show: { y: 0 },
+      exit: reduced
+        ? { opacity: 0, transition: { duration: 0.2 } }
+        : {
+            // -115% so the curved lip below the panel also leaves the screen.
+            y: "-115%",
+            transition: { duration: EXIT_S, ease: EASE_IN_OUT },
+          },
+    };
 
     const group: Variants = {
       hidden: {},
@@ -157,19 +154,19 @@ export default function SplashScreen() {
         : { opacity: 0, y: -28, transition: { duration: 0.4, ease: "easeIn" } },
     };
 
-    const rise: Variants = reduced
-      ? { hidden: { opacity: 0 }, show: { opacity: 1, transition: { duration: 0.15 } } }
-      : {
-          hidden: { opacity: 0, y: 18 },
-          show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: EASE_OUT } },
-        };
+    const rise: Variants = {
+      hidden: { opacity: 0, y: 18 },
+      show: {
+        opacity: 1,
+        y: 0,
+        transition: { duration: reduced ? 0.15 : 0.8, ease: EASE_OUT },
+      },
+    };
 
-    const word: Variants = reduced
-      ? { hidden: { opacity: 0 }, show: { opacity: 1, transition: { duration: 0.15 } } }
-      : {
-          hidden: { y: "115%" },
-          show: { y: "0%", transition: { duration: 0.85, ease: EASE_OUT } },
-        };
+    const word: Variants = {
+      hidden: { y: "115%" },
+      show: { y: "0%", transition: { duration: reduced ? 0.15 : 0.85, ease: EASE_OUT } },
+    };
 
     return { panel, group, rise, word };
   }, [reduced]);
@@ -192,12 +189,10 @@ export default function SplashScreen() {
           <span className="sr-only">Loading portfolio</span>
 
           {/* Curved lip: gives the curtain a soft edge as it lifts. */}
-          {!reduced && (
-            <div
-              aria-hidden
-              className="absolute inset-x-0 top-full h-[10vh] rounded-b-[50%] bg-background"
-            />
-          )}
+          <div
+            aria-hidden
+            className="absolute inset-x-0 top-full h-[10vh] rounded-b-[50%] bg-background"
+          />
 
           <div
             aria-hidden
@@ -231,7 +226,7 @@ export default function SplashScreen() {
                   stroke="currentColor"
                   strokeWidth="2.5"
                   strokeLinecap="round"
-                  initial={{ pathLength: reduced ? 1 : 0 }}
+                  initial={{ pathLength: 0 }}
                   animate={{ pathLength: 1 }}
                   transition={{ duration: reduced ? 0 : MIN_S, ease: EASE_COUNT }}
                 />
@@ -284,7 +279,7 @@ export default function SplashScreen() {
             className="absolute inset-x-0 bottom-0 h-[3px] bg-zinc-200/70 dark:bg-zinc-800/70"
           >
             <motion.div
-              initial={{ scaleX: reduced ? 1 : 0 }}
+              initial={{ scaleX: 0 }}
               animate={{ scaleX: 1 }}
               transition={{ duration: reduced ? 0 : MIN_S, ease: EASE_COUNT }}
               className="h-full w-full origin-left bg-gradient-to-r from-blue-500 to-blue-700 will-change-transform dark:from-blue-400 dark:to-blue-600"

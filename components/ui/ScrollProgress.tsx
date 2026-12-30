@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
+import { motion, useScroll, useSpring } from "framer-motion";
+import { useReducedMotion } from "./useReducedMotion";
 
 export default function ScrollProgress() {
   const { scrollYProgress } = useScroll();

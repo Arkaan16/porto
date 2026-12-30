@@ -1,23 +1,9 @@
 "use client";
 
+import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode, } from "react";
 import {
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-  type PointerEvent as ReactPointerEvent,
-  type ReactNode,
-} from "react";
-import {
-  AnimatePresence,
-  motion,
-  useInView,
-  useMotionValue,
-  useReducedMotion,
-  useSpring,
-  useTransform,
-  type Variants,
-} from "framer-motion";
+  AnimatePresence, motion, useInView, useMotionValue, useSpring, useTransform, type Variants } from "framer-motion";
+import { useReducedMotion } from "../ui/useReducedMotion";
 import Image from "next/image";
 import { profile } from "@/data/profile";
 import SocialLinks from "@/components/ui/SocialLinks";

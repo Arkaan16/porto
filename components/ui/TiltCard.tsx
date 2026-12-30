@@ -1,19 +1,9 @@
 "use client";
 
+import { useEffect, useRef, type PointerEvent, type ReactNode, } from "react";
 import {
-  useEffect,
-  useRef,
-  type PointerEvent,
-  type ReactNode,
-} from "react";
-import {
-  motion,
-  useMotionTemplate,
-  useMotionValue,
-  useReducedMotion,
-  useSpring,
-  useTransform,
-} from "framer-motion";
+  motion, useMotionTemplate, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { useReducedMotion } from "./useReducedMotion";
 import { usePerformanceMode } from "./usePerformanceMode";
 
 interface TiltCardProps {

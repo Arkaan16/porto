@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useReducedMotion } from "./useReducedMotion";
 import { profile } from "@/data/profile";
 import { Icon } from "./Icon";
 

@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { animate, useInView, useReducedMotion } from "framer-motion";
+import { animate, useInView } from "framer-motion";
+import { useReducedMotion } from "../ui/useReducedMotion";
 import { education, profile } from "@/data/profile";
 import Lanyard from "@/components/ui/Lanyard";
 import Reveal from "@/components/ui/Reveal";

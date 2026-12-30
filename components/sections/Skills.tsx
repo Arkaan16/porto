@@ -1,7 +1,8 @@
 "use client";
 
 import { type ReactNode } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useReducedMotion } from "../ui/useReducedMotion";
 import { hardSkills, softSkills, tools } from "@/data/profile";
 import Marquee from "@/components/ui/Marquee";
 import Reveal from "@/components/ui/Reveal";

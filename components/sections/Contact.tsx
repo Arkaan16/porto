@@ -1,25 +1,9 @@
 "use client";
 
+import { memo, useCallback, useEffect, useId, useMemo, useRef, useState, type ComponentProps, type FormEvent, type PointerEvent as ReactPointerEvent, type ReactNode, } from "react";
 import {
-  memo,
-  useCallback,
-  useEffect,
-  useId,
-  useMemo,
-  useRef,
-  useState,
-  type ComponentProps,
-  type FormEvent,
-  type PointerEvent as ReactPointerEvent,
-  type ReactNode,
-} from "react";
-import {
-  AnimatePresence,
-  motion,
-  useInView,
-  useReducedMotion,
-  type Variants,
-} from "framer-motion";
+  AnimatePresence, motion, useInView, type Variants } from "framer-motion";
+import { useReducedMotion } from "../ui/useReducedMotion";
 import { contactEmail, profile } from "@/data/profile";
 import { Icon } from "@/components/ui/Icon";
 

@@ -38,32 +38,6 @@ export default function RootLayout({
       className={`dark ${display.variable} ${sans.variable} ${mono.variable}`}
       suppressHydrationWarning
     >
-      <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              (function() {
-                try {
-                  var t = localStorage.getItem("theme");
-                  if (t === "light") document.documentElement.classList.remove("dark");
-                  else if (t === "dark") document.documentElement.classList.add("dark");
-                  else if (window.matchMedia("(prefers-color-scheme: light)").matches) document.documentElement.classList.remove("dark");
-                } catch(e) {}
-                try {
-                  if (sessionStorage.getItem("porto:splash-seen") === "1") {
-                    document.documentElement.setAttribute("data-splash", "skip");
-                  } else {
-                    document.documentElement.setAttribute("data-splash", "loading");
-                    var splashStyle = document.createElement("style");
-                    splashStyle.textContent = "html[data-splash=\\"loading\\"]{overflow:hidden} html[data-splash=\\"loading\\"] body>:not(#splash){opacity:0!important;pointer-events:none!important;}";
-                    document.head.appendChild(splashStyle);
-                  }
-                } catch(e) {}
-              })();
-            `,
-          }}
-        />
-      </head>
       <body className="min-h-screen flex flex-col antialiased">
         <SplashScreen />
         <ThemeProvider>{children}</ThemeProvider>

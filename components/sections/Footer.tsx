@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useInView, useReducedMotion } from "framer-motion";
+import { motion, useInView } from "framer-motion";
+import { useReducedMotion } from "../ui/useReducedMotion";
 import { profile } from "@/data/profile";
 import { Icon } from "@/components/ui/Icon";
 import SocialLinks from "@/components/ui/SocialLinks";

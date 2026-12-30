@@ -1,19 +1,9 @@
 "use client";
 
+import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, } from "react";
 import {
-  useEffect,
-  useRef,
-  useState,
-  type PointerEvent as ReactPointerEvent,
-} from "react";
-import {
-  AnimatePresence,
-  MotionConfig,
-  motion,
-  useMotionValue,
-  useReducedMotion,
-  useSpring,
-} from "framer-motion";
+  AnimatePresence, MotionConfig, motion, useMotionValue, useSpring } from "framer-motion";
+import { useReducedMotion } from "./ui/useReducedMotion";
 import { contactEmail, navLinks } from "@/data/profile";
 import ThemeToggle from "./ThemeToggle";
 import { usePerformanceMode } from "./ui/usePerformanceMode";
@@ -142,7 +132,7 @@ export default function Navbar() {
   }, [open]);
 
   return (
-    <MotionConfig reducedMotion="user">
+    <MotionConfig reducedMotion={reduced ? "always" : "never"}>
       <header className="fixed inset-x-0 top-0 z-50 flex justify-center px-4 pt-4">
         <nav
           aria-label="Primary"

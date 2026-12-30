@@ -7,7 +7,7 @@ export const profile = {
     "A fresh Computer Science graduate from Universitas Lampung with a passion spanning IT support, web development, and graphic design. I enjoy exploring new technologies, solving technical problems, and turning ideas into clean, functional digital solutions and I'm currently looking for the right opportunity to grow and make a meaningful contribution.",
   avatarUrl: "/prof.webp",
   aboutImage: "/ab.webp",
-  resumeUrl: "/CV_Muhammad Faruq Arkaan.pdf",
+  resumeUrl: "/resume_MuhammadFaruqArkaan.pdf",
   location: "Bandar Lampung, Indonesia",
   socials: [
     { name: "LinkedIn", url: "https://www.linkedin.com/in/muhammad-faruq-arkaan-677b46293/", icon: "linkedin" },
@@ -58,6 +58,18 @@ export const organizations = [
 ];
 
 export const experience = [
+  {
+    id: 6,
+    company: "PT Perkebunan Nusantara I",
+    role: "HR, Procurement & IT Administration",
+    period: "November 2026 - Present",
+    points: [
+      "Perform routine checks and data logging of the active/inactive status of all surveillance cameras (CCTV) using the iVMS-4200 NVR to maintain the reliability of the company's security system.",
+      "Manage verification and input of vendor invoices and IT operational services (such as PC/laptop rentals and SAP user fees) into PTPN I Regional 7's internal \"Superman\" website.",
+      "Handle hardware and software troubleshooting (printers, PCs, SAP installation/setup, and Microsoft Office license/account recovery) across divisions such as the IT Room, HR, and Procurement.",
+      "Prepare and operate technical support for events/strategic meetings (Zoom camera setup, HDMI connections, cable management) and assemble/install workstations as well as TV brackets.",
+    ],
+  },
   {
     id: 1,
     company: "PT. Bukit Asam Tbk Tarahan Port",

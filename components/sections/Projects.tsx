@@ -1,27 +1,9 @@
 "use client";
 
+import { memo, useCallback, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject, } from "react";
 import {
-  memo,
-  useCallback,
-  useEffect,
-  useId,
-  useMemo,
-  useRef,
-  useState,
-  type KeyboardEvent as ReactKeyboardEvent,
-  type PointerEvent as ReactPointerEvent,
-  type ReactNode,
-  type RefObject,
-} from "react";
-import {
-  AnimatePresence,
-  LayoutGroup,
-  motion,
-  useInView,
-  useReducedMotion,
-  type PanInfo,
-  type Variants,
-} from "framer-motion";
+  AnimatePresence, LayoutGroup, motion, useInView, type PanInfo, type Variants } from "framer-motion";
+import { useReducedMotion } from "../ui/useReducedMotion";
 import Image from "next/image";
 import { designProjects, projects } from "@/data/profile";
 import Reveal from "@/components/ui/Reveal";

@@ -1,23 +1,9 @@
 "use client";
 
+import { useEffect, useId, useRef, useState, type PointerEvent as ReactPointerEvent, } from "react";
 import {
-  useEffect,
-  useId,
-  useRef,
-  useState,
-  type PointerEvent as ReactPointerEvent,
-} from "react";
-import {
-  animate,
-  motion,
-  useMotionTemplate,
-  useMotionValue,
-  useInView,
-  useMotionValueEvent,
-  useReducedMotion,
-  useSpring,
-  useTransform,
-} from "framer-motion";
+  animate, motion, useMotionTemplate, useMotionValue, useInView, useMotionValueEvent, useSpring, useTransform } from "framer-motion";
+import { useReducedMotion } from "./useReducedMotion";
 import Image from "next/image";
 import { usePerformanceMode } from "./usePerformanceMode";
 

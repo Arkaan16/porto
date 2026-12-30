@@ -1,6 +1,7 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { useReducedMotion } from "./ui/useReducedMotion";
 import { useTheme } from "./ThemeProvider";
 
 export default function ThemeToggle() {
